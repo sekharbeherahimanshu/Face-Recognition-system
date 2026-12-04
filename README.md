@@ -43,7 +43,7 @@ pip install -r requirements.txt
 
 Instead of a `.env` file, the active configuration is cleanly kept inside `database.py`. You can adjust it anytime if you host your database on MongoDB Atlas:
 ```python
-MONGO_URI = "mongodb://localhost:27017/"
+MONGO_URI = "mongodb://localhost:0000/"
 DATABASE_NAME = "combined_vision_db"
 ```
 
