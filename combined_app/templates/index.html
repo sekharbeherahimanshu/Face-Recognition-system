@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision AI | Head Counting & Face Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <div class="pulse-dot"></div>
+                <h1>Vision<span class="highlight">AI</span></h1>
+            </div>
+            <div class="header-stats" style="display: flex; gap: 15px; align-items: center;">
+                <a href="/register" style="padding: 8px 16px; background: rgba(0, 242, 254, 0.1); border: 1px solid #00f2fe; color: #00f2fe; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                    + Register Face
+                </a>
+                <div class="stat-badge">
+                    <span class="label">Status</span>
+                    <span class="value success">LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard">
+            <!-- Video Feed Section -->
+            <section class="video-section glass-panel">
+                <div class="section-title">
+                    <h2>Live Camera Feed</h2>
+                    <p>Real-time detection with YOLOv8 & Face Recognition</p>
+                </div>
+                <div class="video-container">
+                    <img src="{{ url_for('video_feed') }}" alt="Live Video Feed" id="video-stream">
+                    <!-- Overlay for empty state / loading -->
+                    <div class="video-overlay" id="video-loading">
+                        <div class="spinner"></div>
+                        <p>Connecting to camera...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="analytics-section">
+                <!-- Top Widgets -->
+                <div class="widgets-grid">
+                    <div class="widget glass-panel">
+                        <div class="widget-icon">👥</div>
+                        <div class="widget-info">
+                            <h3>Total Headcount</h3>
+                            <p class="big-number" id="current-headcount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="widget glass-panel glow-accent">
+                        <div class="widget-icon">👤</div>
+                        <div class="widget-info">
+                            <h3>Identified Faces</h3>
+                            <p class="big-number" id="identified-count">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Graph -->
+                <div class="chart-container glass-panel">
+                    <div class="section-title">
+                        <h2>Live Headcount Trend</h2>
+                    </div>
+                    <canvas id="headcountChart"></canvas>
+                </div>
+
+                <!-- Recognized Persons List -->
+                <div class="persons-list-container glass-panel">
+                    <div class="section-title">
+                        <h2>Recognized Indivduals</h2>
+                    </div>
+                    <ul class="persons-list" id="recognized-list">
+                        <li class="empty-list">Waiting for detections...</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
